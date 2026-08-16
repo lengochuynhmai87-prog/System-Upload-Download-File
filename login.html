@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="vi">
+    <head>
+        <title>login page</title>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.0/css/all.min.css">
+        <style>
+            * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f6f8;
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.login-box {
+    width: 380px;
+    padding: 35px;
+    background-color: white;
+    border-radius: 12px;
+
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.login-box h2 {
+    text-align: center;
+    color: #1e293b;
+    margin-bottom: 25px;
+    font-size: 26px;
+}
+
+.login-box input {
+    width: 100%;
+    height: 45px;
+    margin-bottom: 15px;
+    padding: 0 12px;
+
+    border: 1px solid #dbe1e8;
+    border-radius: 7px;
+
+    font-size: 14px;
+    outline: none;
+    transition: 0.2s;
+}
+
+.login-box input:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.1);
+}
+
+.login-box button {
+    width: 100%;
+    height: 45px;
+    margin-top: 5px;
+
+    border: none;
+    border-radius: 7px;
+
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+/* Đăng nhập */
+#btnLogin {
+    background-color: #2563eb;
+    color: white;
+}
+
+#btnLogin:hover {
+    background-color: #1d4ed8;
+}
+
+/* Đăng ký */
+#btnRegister {
+    margin-top: 10px;
+    background-color: white;
+    color: #2563eb;
+    border: 1px solid #2563eb;
+}
+
+#btnRegister:hover {
+    background-color: #eff6ff;
+}
+
+.login-box button:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+.btn-spinner {
+    display: inline-block;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    margin-right: 8px;
+    vertical-align: middle;
+    animation: btn-spin 0.7s linear infinite;
+}
+
+.spinner-light {
+    border: 2px solid rgba(255, 255, 255, 0.4);
+    border-top-color: #ffffff;
+}
+
+.spinner-dark {
+    border: 2px solid rgba(37, 99, 235, 0.25);
+    border-top-color: #2563eb;
+}
+
+@keyframes btn-spin {
+    to { transform: rotate(360deg); }
+}
+        
+        /* Toast Notification */
+        #toastContainer {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            max-width: 360px;
+        }
+
+        .toast {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            background-color: #1e293b;
+            color: white;
+            padding: 14px 14px 14px 16px;
+            border-radius: 10px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+            font-size: 14px;
+            line-height: 1.4;
+            opacity: 0;
+            transform: translateX(30px);
+            transition: opacity 0.25s ease, transform 0.25s ease;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .toast.hide {
+            opacity: 0;
+            transform: translateX(30px);
+        }
+
+        .toast-icon {
+            font-size: 17px;
+            margin-top: 1px;
+            flex-shrink: 0;
+        }
+
+        .toast-message {
+            flex: 1;
+            white-space: pre-line;
+        }
+
+        .toast-close {
+            background: none;
+            border: none;
+            color: rgba(255, 255, 255, 0.65);
+            font-size: 18px;
+            line-height: 1;
+            cursor: pointer;
+            flex-shrink: 0;
+            padding: 0;
+        }
+
+        .toast-close:hover {
+            color: white;
+        }
+
+        .toast-success { background-color: #16a34a; }
+        .toast-error   { background-color: #dc2626; }
+        .toast-warning { background-color: #d97706; }
+        .toast-info    { background-color: #2563eb; }
+            </style>
+        <script src="jquery-4.0.0.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+        <script src="login.js"></script>
+
+        
+    </head>
+    <body>
+    <div class="login-box">
+        <h2>Đăng Nhập</h2>
+        <input type="email" id="email" placeholder= "Email của bạn..." required>
+        <input type="password" id="password" placeholder="Mật khẩu..." required>
+        <button id="btnLogin">Đăng Nhập</button>
+        <button id="btnRegister">Đăng Ký Tài Khoản</button>
+    </body>
+</div>
+</html>
